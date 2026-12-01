@@ -425,7 +425,7 @@ export default function VerseDraw({
                   ))}
                 </select>
               </div>
-              <p className="mt-5 hidden text-center text-xs text-paper/50 sm:block">
+              <p className="mt-5 hidden text-center text-xs text-paper/70 sm:block">
                 Press the space bar to draw again.
               </p>
             </div>
