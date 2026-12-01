@@ -16,6 +16,7 @@ import {
 } from '@/lib/kjv'
 import { SCOPES, ScopeId, scopeById } from '@/lib/sections'
 import { toggleFavorite, useFavorites } from '@/lib/saved'
+import { track } from '@/lib/track'
 
 type Selection = { kind: 'scope'; id: ScopeId } | { kind: 'book'; book: number }
 
@@ -140,9 +141,14 @@ export default function VerseDraw({
 
   const draw = useCallback(
     (from: Selection = selection) => {
+      if (!compact) {
+        track('draw_verse', {
+          draw_from: from.kind === 'book' ? KJV_BOOKS[from.book].name : scopeById(from.id).label,
+        })
+      }
       void show(pick(from, current.ref), current)
     },
-    [selection, current, show]
+    [selection, current, show, compact]
   )
 
   // Space or N draws again, unless the visitor is typing or using a control
@@ -210,6 +216,7 @@ export default function VerseDraw({
   }
 
   const share = async () => {
+    track('share_verse', { verse: reference })
     const url = shareUrl()
     if (typeof navigator.share === 'function') {
       try {

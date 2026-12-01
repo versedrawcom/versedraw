@@ -17,8 +17,12 @@ export default function PrivacyPage() {
           own browser, and you can remove them at any time.
         </p>
         <p>
-          We use Vercel Web Analytics to count visits. It does not use cookies and does not identify you personally. It
-          records things like which pages are viewed, the country a visit comes from and the type of device.
+          We use two tools to understand how the site is used. Vercel Web Analytics counts visits without cookies.
+          Google Analytics uses cookies to measure things like which pages are viewed, how people arrive, the country a
+          visit comes from, the type of device and how often the draw button is pressed. It does not receive your name or
+          email address. You can learn how Google uses this data at{' '}
+          <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>{' '}
+          and block it with a browser extension or your browser&apos;s privacy settings.
         </p>
         <p>
           The verse widget that churches place on their sites loads only the verse text and the widget page from
