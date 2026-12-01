@@ -18,6 +18,8 @@ export default function GoogleAnalytics() {
   useEffect(() => {
     const w = window as unknown as { dataLayer: unknown[]; gtag?: Gtag }
     if (w.gtag) return
+    // PageSpeed Insights and Lighthouse test runs are not visitors
+    if (/Chrome-Lighthouse|Google Page Speed|PTST/i.test(navigator.userAgent)) return
     w.dataLayer = w.dataLayer || []
     w.gtag = function gtag() {
       // gtag.js expects the arguments object itself
