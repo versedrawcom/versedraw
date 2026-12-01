@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Analytics } from '@vercel/analytics/next'
+import GoogleAnalytics from '@/components/GoogleAnalytics'
 import { LogoMark } from '@/components/Logo'
 import { SECTION_PAGES } from '@/lib/sections'
 
@@ -74,6 +75,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </div>
       </footer>
       <Analytics />
+      <GoogleAnalytics />
     </>
   )
 }
