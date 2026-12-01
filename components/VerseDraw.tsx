@@ -17,6 +17,7 @@ import {
 import { SCOPES, ScopeId, scopeById } from '@/lib/sections'
 import { toggleFavorite, useFavorites } from '@/lib/saved'
 import { track } from '@/lib/track'
+import { speakableText, spokenReference, useSpeech } from '@/lib/speech'
 
 type Selection = { kind: 'scope'; id: ScopeId } | { kind: 'book'; book: number }
 
@@ -80,6 +81,7 @@ export default function VerseDraw({
   const [notice, setNotice] = useState('')
 
   const saved = useFavorites()
+  const speech = useSpeech()
   const books = useRef(new Map<number, Promise<string[][]>>())
   const latest = useRef(0)
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -229,6 +231,21 @@ export default function VerseDraw({
     void copy(`${quote}\n${url}`, 'Verse and link copied')
   }
 
+  // A new verse on screen ends any reading of the old one
+  const { stop: stopSpeech } = speech
+  useEffect(() => {
+    stopSpeech()
+  }, [current, stopSpeech])
+
+  const listen = () => {
+    if (speech.speaking) {
+      speech.stop()
+      return
+    }
+    track('listen_verse', { verse: reference })
+    speech.speak(`${spokenReference(current.ref)} ${speakableText(current.text)}`)
+  }
+
   const isSaved = saved.some((ref) => sameRef(ref, current.ref))
   const save = () => {
     const ok = toggleFavorite(current.ref)
@@ -375,6 +392,11 @@ export default function VerseDraw({
               <button type="button" className={plainButton} onClick={previous} disabled={history.length === 0}>
                 Previous
               </button>
+              {speech.supported && (
+                <button type="button" className={plainButton} onClick={listen} aria-pressed={speech.speaking}>
+                  {speech.speaking ? 'Stop' : 'Listen'}
+                </button>
+              )}
               <button type="button" className={plainButton} onClick={save} aria-pressed={isSaved}>
                 {isSaved ? 'Saved' : 'Save'}
               </button>
